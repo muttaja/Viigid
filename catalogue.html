@@ -494,7 +494,6 @@ td a.variety-link:hover {
 let filterKandnud = true;
 let filterSaadavus = true;
 let figsData = [];
-let slideVarieties = [];
 
 let sortCol = -1;
 let sortAsc = true;
@@ -514,18 +513,6 @@ function saadavusRank(val) {
     if (s.olemas) return 2;
     if (s.telli) return 3;
     return 4;
-}
-
-async function loadSlideList() {
-    try {
-        const txt = await fetch("../for_slides/for_slides.txt");
-        if (txt.ok) {
-            const text = await txt.text();
-            slideVarieties = text.split("\n").map(s => s.trim()).filter(Boolean);
-        }
-    } catch (e) {
-        slideVarieties = [];
-    }
 }
 
 function updateBtnTexts() {
@@ -559,9 +546,7 @@ function renderTable(data) {
 
         shownCount++;
 
-        const photoIcon = slideVarieties.includes(fig.id)
-            ? '<img src="images/ui/fig-icon.png" class="fig-icon" alt="Piltidega sort">'
-            : "";
+        const photoIcon = `<img src="images/ui/fig-icon.png" class="fig-icon" alt="Piltidega sort" style="display:none;" data-check="images/thumbs/${encodeURIComponent(fig.id)}__1.webp">`;
 
         let saadavusHtml = "";
         if (s.olemas) saadavusHtml += '<span class="badge">Olemas</span>';
@@ -585,6 +570,13 @@ function renderTable(data) {
 
     document.getElementById("resultCount").innerText = `${shownCount} sorti`;
 
+    // Kontrolli iga rea jaoks, kas thumb-pilt on olemas; kui jah, näita viigi ikooni
+    body.querySelectorAll("img.fig-icon[data-check]").forEach(icon => {
+        const probe = new Image();
+        probe.onload = () => { icon.style.display = "inline-block"; };
+        probe.src = icon.dataset.check;
+    });
+
     if (sortCol !== -1) {
         sortAsc = !sortAsc;
         sortTable(sortCol);
@@ -592,7 +584,6 @@ function renderTable(data) {
 }
 
 async function init() {
-    await loadSlideList();
     const res = await fetch("figs.json?t=" + Date.now());
     figsData = await res.json();
     updateBtnTexts();
