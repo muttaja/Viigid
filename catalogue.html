@@ -304,4 +304,352 @@ td a.variety-link:hover {
 }
 
 .fig-icon {
-    width: 1
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-left: 6px;
+    opacity: 0.85;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+}
+
+.badge-no {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+}
+
+/* SORT ICON */
+.sort-icon {
+    font-size: 10px;
+    margin-left: 4px;
+    color: var(--accent);
+    display: inline-block;
+}
+
+/* QUESTION MARK */
+.q {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 4px;
+    cursor: help;
+    text-decoration: none;
+    text-transform: none;
+    vertical-align: middle;
+}
+
+/* TOOLTIP */
+.tooltip-box {
+    position: fixed;
+    background: #1F2421;
+    color: #FFFFFF;
+    padding: 10px 12px;
+    border-radius: 8px;
+    width: 250px;
+    font-size: 12px;
+    line-height: 1.45;
+    display: none;
+    z-index: 9999;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* JALUS */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 24px 14px 48px;
+    }
+    .main-nav {
+        gap: 14px;
+    }
+    .main-nav a {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-main">FICUS.EE</span>
+            <span class="logo-sub">Viigipuud Eestis</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Avaleht</a>
+            <a href="catalogue.html" class="active">Kataloog</a>
+            <a href="figging.html">Juhend</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-header">
+        <h1>Viigipuu sordid</h1>
+        <p class="page-subtitle">Kollektsiooni täielik võrdlustabel – klõpsa veeru pealkirjal sorteerimiseks või sordi nimel piltide vaatamiseks.</p>
+    </div>
+
+    <div class="notice-banner">
+        NB! 2027 kevadel saadaval üksikud varased granaatõunapuud 'August Goradon Shirin', 'Sumbar', 'Nikitski Ranni', 'Belbek', 'Medovõi Vahša' ja mooruspuud 'Collier', 'Galicia'.
+    </div>
+
+    <div class="info-box">
+        Puud on kõrgusega ~30–80 cm, kohanenud loomuliku päikesevalgusega. Üksikutest sortidest on ka suuremaid-vanemaid puid.<br>
+        Samal aastal kandmine on sobilikes tingimustes garanteeritud.<br><br>
+        Ühe puu hind on ette tellides <strong>40 €</strong>. Uude koju hakkavad puud liikuma aprillis, erisoovi korral ka varem.
+        Huvi korral kirjuta <a href="mailto:mats.ploompuu@gmail.com">mats.ploompuu@gmail.com</a> või Messengeris.<br><br>
+        Tabelis toodud omadused on subjektiivsed. "Suhteline külmakindlus" tähendab külmakindlust võrreldes teiste sortidega ja ei tähenda, et nad Eesti talve ilma korralikult katmata kahjustusteta üle elaks.
+        Tõenäoliselt on kõik puud kokku puutunud viigipuu mosaiikviirusega.
+    </div>
+
+    <div class="toolbar">
+        <div class="filter-buttons">
+            <button id="kandnudBtn" class="toggle-btn active">Näita ka sorte, mis pole veel kandnud</button>
+            <button id="saadavusBtn" class="toggle-btn active">Näita ka sorte, mis pole hetkel saadaval</button>
+        </div>
+        <div class="result-count" id="resultCount">Laen...</div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="figTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Sort <span class="sort-icon"></span></th>
+                    <th onclick="sortTable(1)">Varasus <a href="legend.html#varasus" class="q" data-tip="Viljade valmimine päevades alates viljade moodustumisest. Kõige varasemad sordid ~60 päeva, hilised üle 90 päeva." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(2)">Maitsev <a href="legend.html#maitsev" class="q" data-tip="Subjektiivne hinnang vilja maitsele Eesti tingimustes." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(3)">Suurus <a href="legend.html#suurus" class="q" data-tip="Viljade kaal: väike <20g, keskmine 30–50g, suur 50–80g, mega >80g." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(4)">Külmakindlus <a href="legend.html#kulmakindlus" class="q" data-tip="Külmakindlus võrreldes teiste sortidega, ei tähenda talvekindlust ilma katmata." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sort-icon-skip" onclick="sortTable(5)">Värvus <a href="legend.html#varvus" class="q" data-tip="Vilja koore värvus küpsena." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(6)">Breba <a href="legend.html#breba" class="q" data-tip="Kas sort annab saaki eelmise aasta võrsetelt." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(7)">Riik <a href="legend.html#riik" class="q" data-tip="Sordi päritoluriik." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(8)">Saadavus <a href="legend.html#saadavus" class="q" data-tip="Kas istikuid on hetkel või lähiajal saadaval." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                </tr>
+            </thead>
+            <tbody id="figBody"></tbody>
+        </table>
+    </div>
+</main>
+
+<div class="tooltip-box" id="tooltip"></div>
+
+<footer class="site-footer" id="kontakt">
+    <p>Huvi korral kirjuta <a href="mailto:mats.ploompuu@gmail.com">mats.ploompuu@gmail.com</a> või Messengeris.</p>
+    <p>Taimetervise registri number koos taimepassi tegevusloaga nr 5455.</p>
+    <p><strong>Pulk ja Porgand OÜ</strong> · EE927700771005994466</p>
+</footer>
+
+<script>
+let filterKandnud = true;
+let filterSaadavus = true;
+let figsData = [];
+let slideVarieties = [];
+
+let sortCol = -1;
+let sortAsc = true;
+
+async function loadSlideList() {
+    try {
+        const txt = await fetch("../for_slides/for_slides.txt");
+        if (txt.ok) {
+            const text = await txt.text();
+            slideVarieties = text.split("\n").map(s => s.trim()).filter(Boolean);
+        }
+    } catch (e) {
+        slideVarieties = [];
+    }
+}
+
+function updateBtnTexts() {
+    const kBtn = document.getElementById("kandnudBtn");
+    const sBtn = document.getElementById("saadavusBtn");
+
+    kBtn.innerText = filterKandnud
+        ? "Näita ka sorte, mis pole veel kandnud"
+        : "Peida sordid, mis pole veel kandnud";
+    kBtn.classList.toggle("active", !filterKandnud);
+
+    sBtn.innerText = filterSaadavus
+        ? "Näita ka sorte, mis pole hetkel saadaval"
+        : "Peida sordid, mis pole hetkel saadaval";
+    sBtn.classList.toggle("active", !filterSaadavus);
+}
+
+function renderTable(data) {
+    const body = document.getElementById("figBody");
+    body.innerHTML = "";
+
+    const sorted = [...data].sort((a, b) => a.name.localeCompare(b.name, "et"));
+    let shownCount = 0;
+
+    for (const fig of sorted) {
+        const isKandnud = (fig.kandnud || "").trim().toLowerCase() === "jah";
+        const isAvail = (fig.saadavus || "").trim().toLowerCase() === "jah";
+
+        if (filterKandnud && !isKandnud) continue;
+        if (filterSaadavus && !isAvail) continue;
+
+        shownCount++;
+
+        const photoIcon = slideVarieties.includes(fig.id)
+            ? '<img src="images/ui/fig-icon.png" class="fig-icon" alt="Piltidega sort">'
+            : "";
+
+        const saadavusBadge = isAvail
+            ? '<span class="badge">jah</span>'
+            : '<span class="badge badge-no">ei</span>';
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td><a class="variety-link" href="variety.html?id=${encodeURIComponent(fig.id)}">${fig.name}</a>${photoIcon}</td>
+            <td>${fig.varasus || ""}</td>
+            <td>${fig.maitsev || ""}</td>
+            <td>${fig.suurus || ""}</td>
+            <td>${fig.kulmakindlus || ""}</td>
+            <td>${fig.varvus || ""}</td>
+            <td>${fig.breba || ""}</td>
+            <td>${fig.riik || ""}</td>
+            <td>${saadavusBadge}</td>
+        `;
+        body.appendChild(row);
+    }
+
+    document.getElementById("resultCount").innerText = `${shownCount} sorti`;
+
+    if (sortCol !== -1) {
+        sortAsc = !sortAsc;
+        sortTable(sortCol);
+    }
+}
+
+async function init() {
+    await loadSlideList();
+    const res = await fetch("figs.json");
+    figsData = await res.json();
+    updateBtnTexts();
+    renderTable(figsData);
+}
+
+init();
+
+document.getElementById("kandnudBtn").onclick = () => {
+    filterKandnud = !filterKandnud;
+    updateBtnTexts();
+    renderTable(figsData);
+};
+
+document.getElementById("saadavusBtn").onclick = () => {
+    filterSaadavus = !filterSaadavus;
+    updateBtnTexts();
+    renderTable(figsData);
+};
+
+/* TOOLTIP */
+const tooltip = document.getElementById("tooltip");
+
+document.addEventListener("mouseover", e => {
+    if (e.target.classList.contains("q")) {
+        tooltip.innerText = e.target.dataset.tip;
+        tooltip.style.display = "block";
+    }
+});
+
+document.addEventListener("mousemove", e => {
+    tooltip.style.left = (e.clientX + 14) + "px";
+    tooltip.style.top = (e.clientY + 14) + "px";
+});
+
+document.addEventListener("mouseout", e => {
+    if (e.target.classList.contains("q")) {
+        tooltip.style.display = "none";
+    }
+});
+
+/* SORT */
+const orderVarasus = { "kõige varasem": 1, "väga varane": 2, "varane": 3, "keskmine": 4, "": 5, "hiline": 6 };
+const orderMaitsev = { "erakordselt": 1, "jah": 2, "": 3 };
+const orderSuurus = { "mega": 1, "suur": 2, "keskmine": 3, "väiksepoolne": 4, "väike": 5, "": 6 };
+const orderKulm = { "kõige külmakindlam": 1, "jah": 2, "": 3, "ei": 4 };
+const orderBreba = { "jah": 1, "mõningane": 2, "": 3, "ei": 4 };
+const orderSaadavus = { "jah": 1, "ei": 2 };
+
+function sortTable(n) {
+    if (sortCol === n) {
+        sortAsc = !sortAsc;
+    } else {
+        sortCol = n;
+        sortAsc = true;
+    }
+
+    updateSortIcons();
+
+    const tbody = document.getElementById("figBody");
+    const rows = Array.from(tbody.rows);
+
+    rows.sort((a, b) => {
+        const x = a.cells[n].innerText.toLowerCase().trim();
+        const y = b.cells[n].innerText.toLowerCase().trim();
+
+        let cmp = 0;
+        if (n === 0) cmp = x.localeCompare(y, "et");
+        else if (n === 1) cmp = (orderVarasus[x] || 99) - (orderVarasus[y] || 99);
+        else if (n === 2) cmp = (orderMaitsev[x] || 99) - (orderMaitsev[y] || 99);
+        else if (n === 3) cmp = (orderSuurus[x] || 99) - (orderSuurus[y] || 99);
+        else if (n === 4) cmp = (orderKulm[x] || 99) - (orderKulm[y] || 99);
+        else if (n === 6) cmp = (orderBreba[x] || 99) - (orderBreba[y] || 99);
+        else if (n === 8) cmp = (orderSaadavus[x] || 99) - (orderSaadavus[y] || 99);
+        else cmp = x.localeCompare(y, "et");
+
+        return sortAsc ? cmp : -cmp;
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+}
+
+function updateSortIcons() {
+    document.querySelectorAll("th").forEach((th, i) => {
+        const icon = th.querySelector(".sort-icon");
+        if (icon) {
+            icon.innerText = i === sortCol ? (sortAsc ? " ▲" : " ▼") : "";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
