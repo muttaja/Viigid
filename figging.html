@@ -147,4 +147,349 @@ body {
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(30px, 4.5vw, 44px);
     font-weight: 400;
-    margin: 0 0 12
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin: 0;
+}
+
+/* SISUKORD */
+.toc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.toc-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 14px;
+    color: var(--text);
+}
+
+.toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 24px;
+}
+
+.toc-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 0;
+    transition: opacity 0.15s;
+}
+
+.toc-list a::before {
+    content: "→";
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.toc-list a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* PEATÜKIKAARDID */
+.guide-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.guide-section h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.guide-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+    color: var(--accent);
+}
+
+.guide-section h3:first-of-type {
+    margin-top: 8px;
+}
+
+.guide-section p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.guide-section p:last-of-type {
+    margin-bottom: 0;
+}
+
+.guide-section strong {
+    color: var(--text);
+}
+
+.guide-section a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.guide-section a:hover {
+    text-decoration: underline;
+}
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--text-muted) !important;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+
+.back-to-top:hover {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+}
+
+/* ALUMINE NUPP */
+.cta-wrap {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--accent);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* JALUS */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* MOBIIL */
+@media (max-width: 700px) {
+    .container {
+        padding: 28px 14px 48px;
+    }
+    .toc-card,
+    .guide-section {
+        padding: 22px 18px;
+    }
+    .toc-list {
+        grid-template-columns: 1fr;
+    }
+    .main-nav {
+        gap: 14px;
+    }
+    .main-nav a {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-main">FICUS.EE</span>
+            <span class="logo-sub">Viigipuud Eestis</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Avaleht</a>
+            <a href="catalogue.html">Kataloog</a>
+            <a href="figging.html" class="active">Juhend</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-header">
+        <div class="page-eyebrow">Kasvatusjuhend</div>
+        <h1>Kuidas kasvatada viigipuud Eestis?</h1>
+        <p class="page-subtitle">Praktilisi nõuandeid viigipuude kasvatamiseks meie kliimas.</p>
+    </div>
+
+    <nav class="toc-card" id="table-of-contents" aria-label="Sisukord">
+        <h2 class="toc-title">Sisukord</h2>
+        <ul class="toc-list">
+            <li><a href="#kasvukoht">Kus kasvatada? (Õues, kasvuhoones, potis, kotis)</a></li>
+            <li><a href="#istutamine">Kuidas istutada?</a></li>
+            <li><a href="#muld-vaetis">Muld ja väetamine</a></li>
+            <li><a href="#kastmine-valgus">Kastmine ja valgus</a></li>
+            <li><a href="#kujundus">Võra kujundus ja lõikamine</a></li>
+            <li><a href="#saak">Millal vili on küps?</a></li>
+            <li><a href="#tolmeldamine">Tolmeldamine ehk kas piisab ühest puust?</a></li>
+            <li><a href="#pahalased">Pahalased</a></li>
+            <li><a href="#sordi-valik">Kuidas valida õige sort?</a></li>
+        </ul>
+    </nav>
+
+    <section class="guide-section" id="kasvukoht">
+        <h2>Kus kasvatada?</h2>
+
+        <h3>Õues maha istutatud</h3>
+        <p>Teoreetiliselt võimalik, kui katmisega kõvasti vaeva näha. Kõige külmakindlamad sordid taluvad kuni -20 kraadi külma, seda aga vana puu puhul. Üks variant on kujundada selline võra, et saaks puu talveks vastu maapinda vajutada ning siis põhjalikult katta. Nii soojendab maapind pidevalt altpoolt ja katte ning lumevaiba all saab -25 kraadist -5.</p>
+        <p>Kõige varasemad sordid jõuavad valmida ka pärast seda, kui puu on talvel maapinnani surnud. Võib minna ka teadlikult seda teed, et lõigata sügisel puu peaaegu maapinnani maha, et allesjäänud madalat osa oleks lihtne katta.</p>
+        <p>Lisaks külmale on suureks vaenlaseks hiired. Neile maitsevad pungad ja koor meeletult ja eks seal katte all on ka mõnus tegutseda.</p>
+
+        <h3>Kasvuhoones</h3>
+        <p>Kasvuhoone toob kevade ehk viigipuude talveunest ärkamise umbes kuu varasemaks. Meie lühikese suve puhul on see väga oluline. Samuti pikeneb sügisene öökülmavaba aeg ehk kasvuperiood pikeneb mõlemast otsast.</p>
+        <p>Kevad on aga palju olulisem, sest siis saab viljade küpsemise nihutada soodsamatesse oludesse: paljud sordid jäävad hilissügisel valmides maitsetuks.</p>
+        <p>Kasvuhoones peab katmisega vähem vaeva nägema, ent võra kujundades peaks sellega ikkagi arvestama. Usun, et pehmema kliimaga Eesti osades on tänapäevases kihtplastikust kasvuhoones viigipuude kasvatamine edukas.</p>
+
+        <h3>Potis</h3>
+        <p>Potis kasvatamine on kõige kindlam. Talveks tuleb viigipuu viia jahedasse ja pimedasse, näiteks kütteta keldrisse. Kui kelder on ka vastikult niiske, siis ei pea talvel kordagi kastma.</p>
+        <p>Varakevadel too viigipuu kasvuhoonesse ning kui õues on juba mõnusalt soe, siis võib ka õue tõsta.</p>
+        <p>Suuruse poolest on ideaalne 30–60 liitrine pott või kasvukott. Suuremat on lihtsalt raske liigutada ja talvekorterisse viia. Sellises potis kasvavalt puult võib saada sadakond vilja.</p>
+        <p>Potis kasvatades on suur oht, et puu jääb kuivale. Palavaga on täislehes viigipuu veevajadus meeletu, seetõttu on kõige kindlam panustada automaatsele kastmissüsteemile.</p>
+
+        <h3>Kotis</h3>
+        <p>Tekstiilist kasvukott on odav ja kerge alternatiiv potile. Miinusena ei ole kott nii esteetiline, et kaunis puu näiteks terrassi õilistaks. Samuti on läbikuivamise oht veelgi suurem kui poti korral.</p>
+        <p>Kotis viigipuu saab suveks koos kotiga maha istutada: koti külgedele teha juurte jaoks augud, et need vabadusse pääseksid. Kastmisvajadus väheneb sellega oluliselt. Sügisel saab juured labidaga läbi lõigata ja puu külmavarju viia.</p>
+
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="istutamine">
+        <h2>Kuidas istutada?</h2>
+        <p>Viigipuu noored juured on väga haprad, seetõttu on oluline, et enne ümber istutamist on pott juurtest korralikult läbi kasvanud. Muidu on oht, et pudenev muld kisub juured kaasa. Vanema puuga seda muret pole, sest puitunud juuri on juba piisavalt.</p>
+        <p>Viigipuu võib julgelt sügavamale istutada: mulla sisse jäänud tüveosalt hakkavad kiiresti juured kasvama. Samuti oleks mõistlik korrigeerida puu asendit, näiteks et ühetüveline puu otse kasvaks.</p>
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="muld-vaetis">
+        <h2>Muld ja väetamine</h2>
+
+        <h3>Muld</h3>
+        <p>Üldiselt pole viigipuu mulla suhtes valiv, aga potti-kotti looduslik põllumuld ei sobi, kuna sellist potti oleks väga raske tõsta. Kasvuturvas (Biolan universaalne kasvuturvas, tomatiturvas – kindlasti kõrgsoo turvas) sobib senise kogemuse põhjal, on „okei“, tõenäoliselt on paremaid lahendusi, näiteks perliidi lisamine turbale. Praegu katsetan näiteks Matogardi kasvuhoonemullaga.</p>
+
+        <h3>Väetis</h3>
+        <p>N-P-K võiks olla suht tasakaalus. Ise olen kasutanud näiteks <a href="https://espak.ee/epood/toode/viinamarjade-vaetis-miracle-gro-350g/" target="_blank" rel="noopener noreferrer">seda Miracle-Gro kastmisväetist</a>. Kui puid on rohkem, tuleb otsida mingi soodsam väetis, aga paari puu jaoks on see mugav.</p>
+        <p>Väetamine tuleks vastu sügist lõpetada, et kasv enne talve peatuks. Kui kasutada pikatoimelist väetist, tuleb ka jälgida, et toime liiga kaua ei kestaks.</p>
+
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="kastmine-valgus">
+        <h2>Kastmine ja valgus</h2>
+
+        <h3>Kastmine</h3>
+        <p>Suurel puul on kuumaga suur veevajadus, seega potis on oht läbi kuivada. Automaatne kastmissüsteem aitab kõvasti vaeva kokku hoida. Suurt täis elujõus puud on keeruline üle kasta.</p>
+
+        <h3>Valgus</h3>
+        <p>Üldiselt öeldakse, et viigipuu tahab võimalikult palju päikest. Samas mõned sordid tunduvad pool päeva varjus olles paremini kasvama. Näiteks 'Ronde de Bordeaux' on selline sort.</p>
+
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="kujundus">
+        <h2>Võra kujundus</h2>
+        <p>Viigipuu talub lõikamist väga hästi. Nii et kel käärid pidevalt sügelevad, neile sobib hästi.</p>
+        <p>Ühe tüvega puu on minu silmale kõige ilusam vaadata: viigipuu võibki hoida nagu nuditud pärna linnahaljastuses, kus tüve otsas on paar oksa ja nende ümber moodustub suvel värsketest võrsetest kena pall, mille saab siis sügisel jälle tagasi ja hõredamaks lõigata.</p>
+        <p>Küll peab aga breba-saaki tahtes arvestama, et need viljad moodustuvad vaid vanale puidule.</p>
+        <p>Noortel puudel võib võsutipud mingi hetk ära murda, et soodustada harunemist: marjad moodustavad ju siiski vaid lehekaenlas ja ühe pika võsu kohta on neid lehekaenlaid vähe.</p>
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="saak">
+        <h2>Millal vili on küps?</h2>
+        <p>Kõige varasematel sortidel kulub vilja moodustumisest kuni valmimiseni 60 päeva. Vili loetakse moodustunuks, kui tal on selgelt eristatav kael ja umbes hernetera suurus.</p>
+        <p>Umbes nädal enne küpsemist muutuvad viljad pehmemaks ning kasvavad järsku suuremaks, tursuvad üles. Päris õige päeva tabamine täiuslikult küpse viigimarja noppimiseks on juba kogemuse ja tunnetuse küsimus.</p>
+        <p>Mõned sordid on ka kergelt alaküpsena väga maitsvad, teised on aga parimad siis, kui on juba mõnda aega puu otsas kuivatatud, minetanud kauni jume ja korralikult krimpsu tõmbunud.</p>
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="tolmeldamine">
+        <h2>Kas piisab ühest puust ehk kas viigipuu vajab tolmeldamist?</h2>
+        <p><strong>Kõik minu sordid on iseviljuvad.</strong></p>
+        <p>Looduses tegeleb tolmeldamisega viigiherilane, kes osa elust veedab isastaime viljas, teise osa emastaime viljas. Elab ta Vahemere ääres, seega kui tahta meil siin tolmeldada, peab seda käsitsi tegema.</p>
+        <p>Õnneks on aastatuhandete jooksul aretatud välja sordid, mis vilja kandmiseks ei vaja üldse tolmeldamist. Ka näiteks seal samas Vahemere ääres on valdav enamus sorte sellised, sest lihtsam on mitte sõltuda isastaimest ja herilastest.</p>
+        <p>Küll aga on seemned sellisel juhul steriilsed. Ehk sordiaretuseks on siiski isastaime vaja. Selliseid isastaimede sorte nimetatakse <em>caprifig</em> ja kui tahta sellist puud, kelle järglased emastaimed ei vaja saagi kandmiseks tolmeldamist, on märksõna <em>persistent caprifig</em>. Mul on sellised sordid näiteks 'Croisic' ja 'Enderud'. Kusjuures ka nende viljad on söödavad!</p>
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="pahalased">
+        <h2>Pahalased</h2>
+        <p>Spetsiifilisi vaid viigipuul elavaid pahalasi Eestis ei ole, küll võivad nad lõuna poolt tellitud materjaliga sisse tulla. Üheks selliseks on näiteks lestaline <em>Aceria ficus</em>. Tema mõju on umbes sama kui meie endi levinuimal kahjuril kedriklestal: elumahlad imetakse välja ja kasv peatub. <em>Aceria ficus</em> levitab muuhulgas ka viigipuu mosaiikviirust. See on rühm viiruseid, mille „kliiniline pilt“ on sarnane: lehed muutuvad laiguliseks ja/või deformeeruvad. Üldiselt võib eeldada, et kõik viigipuud, mis pole meristeemselt paljundatud (või nende järglased), kannavad mosaiikviiruseid. Õnneks aga lööb viirus välja vaid stressiolukorras ning heades tingimustes kasvavale taimele on mõju olematu.</p>
+        <p>Maitsvad viigimarjad pakuvad suurt huvi suurematele ja väiksematele loomadele. Hiired söövad vilju, ent mitte ainult: katte all või keldris talvituva puu pungad ja koor langevad ka nende roaks. Ilma hiiri tõrjumata pole mõtet ambitsioonikaid ületalveplaane pidada.</p>
+        <p>Karta on, et peale meie inimeste avastavad ka kohalikud faunaesindajad enda jaoks viigipuud: näiteks sügisel külastas kasvuhoonet nugis ja seda korduvalt ning põhjalikult.</p>
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <section class="guide-section" id="sordi-valik">
+        <h2>Kuidas valida õige sort?</h2>
+        <p>Potis ja kasvuhoones kasvatades valmivad kõik minu sordid.</p>
+        <p>Kui on plaan jätta puu õue või kasvuhoonesse talvituma, siis tuleb loomulikult valida mõni suhteliselt külmakindel sort.</p>
+        <p>Üldiselt soovitan alustada <strong>varaste sortidega</strong>, sest valmimist edasi lükkavaid viperusi võib ikka ette tulla. Kui alguses pöörasin sorte oma kollektsiooni otsides enim tähelepanu külmakindlusele, siis üsna pea oli selge, et varasus on märksa olulisem: mis kasu on maitsvate viljadega sordist, kui neid maitsvaid vilju kunagi maitsta ei saa? Või valmivad nad nii hilja, et maitse on täielik pettumus. Seetõttu ongi pea kõik minu sordid varased.</p>
+        <a href="#table-of-contents" class="back-to-top">↑ Tagasi sisukorda</a>
+    </section>
+
+    <div class="cta-wrap">
+        <a href="catalogue.html" class="button">Mine sorte valima →</a>
+    </div>
+</main>
+
+<footer class="site-footer" id="kontakt">
+    <p>Huvi korral kirjuta <a href="mailto:mats.ploompuu@gmail.com">mats.ploompuu@gmail.com</a> või Messengeris.</p>
+    <p>Taimetervise registri number koos taimepassi tegevusloaga nr 5455.</p>
+    <p><strong>Pulk ja Porgand OÜ</strong> · EE927700771005994466</p>
+</footer>
+
+</body>
+</html>
