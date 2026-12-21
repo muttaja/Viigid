@@ -536,8 +536,49 @@ function loadImages(id) {
 
         function check() {
             const img = new Image();
-            const path = `${LARGE_DIR}/${id}__${i}.webp`;  img.onload = () => { list.push(path); i++; check(); };  img.onerror = () => { if (list.length === 0) { resolve([GENERIC_IMG]); } else { resolve(list); } };  img.src = path; }  check(); }); }  async function loadVariety() { const id = getId();  if (!id) { showError("Sordi ID puudub URL-ist."); return; }  try { const res = await fetch("figs.json"); const data = await res.json(); const f = data.find(x => x.id === id);  if (!f) { showError("Sellist sorti ei leitud."); return; }  document.title = `${f.name} – Viigipuud Eestis`;
-        document.getElementById("breadcrumb").innerHTML = `<a href="index.html">Avaleht</a> / <a href="catalogue.html">Kataloog</a> / <span>\${f.name}</span>`;
+            const path = `${LARGE_DIR}/${id}__${i}.webp`;
+
+            img.onload = () => {
+                list.push(path);
+                i++;
+                check();
+            };
+
+            img.onerror = () => {
+                if (list.length === 0) {
+                    resolve([GENERIC_IMG]);
+                } else {
+                    resolve(list);
+                }
+            };
+
+            img.src = path;
+        }
+
+        check();
+    });
+}
+
+async function loadVariety() {
+    const id = getId();
+
+    if (!id) {
+        showError("Sordi ID puudub URL-ist.");
+        return;
+    }
+
+    try {
+        const res = await fetch("figs.json");
+        const data = await res.json();
+        const f = data.find(x => x.id === id);
+
+        if (!f) {
+            showError("Sellist sorti ei leitud.");
+            return;
+        }
+
+        document.title = `${f.name} – Viigipuud Eestis`;
+        document.getElementById("breadcrumb").innerHTML = `<a href="index.html">Avaleht</a> / <a href="catalogue.html">Kataloog</a> / <span>${f.name}</span>`;
 
         images = await loadImages(f.id);
         buildPage(f);
@@ -550,7 +591,7 @@ function loadImages(id) {
 function showError(msg) {
     document.getElementById("varietyCard").innerHTML = `
         <div class="error-msg">
-            <h2>\${msg}</h2>
+            <h2>${msg}</h2>
             <br>
             <a href="catalogue.html" class="btn-link">← Tagasi kataloogi</a>
         </div>
@@ -569,63 +610,192 @@ function buildPage(f) {
     if (isCold) badgesHtml += `<span class="badge badge-cold">Külmakindel</span>`;
 
     const altNamesHtml = (f.alt_names && f.alt_names.length > 0)
-        ? `<div class="alt-names">Tuntud ka kui: \${f.alt_names.join(", ")}</div>`
+        ? `<div class="alt-names">Tuntud ka kui: ${f.alt_names.join(", ")}</div>`
         : "";
 
     card.innerHTML = `
         <div class="variety-header">
             <div class="variety-title-wrap">
-                <h1>${f.name}</h1>${altNamesHtml}
+                <h1>${f.name}</h1>
+                ${altNamesHtml}
             </div>
-            <div class="badges">\${badgesHtml}</div>
+            <div class="badges">${badgesHtml}</div>
         </div>
 
-        \${f.kirjeldus ? `<p class="variety-desc">${f.kirjeldus}</p>` : ""}
+        ${f.kirjeldus ? `<p class="variety-desc">${f.kirjeldus}</p>` : ""}
 
         <div class="image-slider">
-            \${images.length > 1 ? '<button class="img-arrow img-left" id="prevBtn" aria-label="Eelmine">‹</button>' : ''}
-            \${images.length > 1 ? '<button class="img-arrow img-right" id="nextBtn" aria-label="Järgmine">›</button>' : ''}
+            ${images.length > 1 ? '<button class="img-arrow img-left" id="prevBtn" aria-label="Eelmine">‹</button>' : ''}
+            ${images.length > 1 ? '<button class="img-arrow img-right" id="nextBtn" aria-label="Järgmine">›</button>' : ''}
 
             <div class="image-frame" id="imageFrame">
                 <img id="varImg" src="${images[0]}" alt="${f.name}" fetchpriority="high">
             </div>
 
-            \${images.length > 1 ? '<div class="img-dots" id="dots"></div><div class="img-counter" id="counter"></div>' : ''}
+            ${images.length > 1 ? '<div class="img-dots" id="dots"></div><div class="img-counter" id="counter"></div>' : ''}
         </div>
 
         <div class="info-grid">
             <div class="info-row">
                 <span class="info-label">Varasus <a href="legend.html#varasus" class="q" data-text="Viljade valmimine päevades alates viljade moodustumisest. Kõige varasemad sordid ~60 päeva, hilised üle 90 päeva.">?</a></span>
-                <span class="info-value">\${f.varasus || "–"}</span>
+                <span class="info-value">${f.varasus || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Külmakindlus <a href="legend.html#kulmakindlus" class="q" data-text="Külmakindlus võrreldes teiste sortidega, ei tähenda talvekindlust ilma katmata.">?</a></span>
-                <span class="info-value">\${f.kulmakindlus || "–"}</span>
+                <span class="info-value">${f.kulmakindlus || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Suurus <a href="legend.html#suurus" class="q" data-text="Viljade kaal: väike <20g, keskmine 30–50g, suur 50–80g, mega >80g.">?</a></span>
-                <span class="info-value">\${f.suurus || "–"}</span>
+                <span class="info-value">${f.suurus || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Breba <a href="legend.html#breba" class="q" data-text="Kas sort annab saaki eelmise aasta võrsetelt.">?</a></span>
-                <span class="info-value">\${f.breba || "–"}</span>
+                <span class="info-value">${f.breba || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Värvus <a href="legend.html#varvus" class="q" data-text="Vilja koore värvus küpsena. Eesti tingimustes sageli vähem kirkad.">?</a></span>
-                <span class="info-value">\${f.varvus || "–"}</span>
+                <span class="info-value">${f.varvus || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Riik <a href="legend.html#riik" class="q" data-text="Sordi päritoluriik või piirkond.">?</a></span>
-                <span class="info-value">\${f.riik || "–"}</span>
+                <span class="info-value">${f.riik || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Maitsev <a href="legend.html#maitsev" class="q" data-text="Subjektiivne hinnang vilja maitsele Eesti tingimustes.">?</a></span>
-                <span class="info-value">\${f.maitsev || "–"}</span>
+                <span class="info-value">${f.maitsev || "–"}</span>
             </div>
             <div class="info-row">
                 <span class="info-label">Saadavus <a href="legend.html#saadavus" class="q" data-text="Kas istikuid on hetkel või lähiajal saadaval.">?</a></span>
-                <span class="info-value">\${f.saadavus || "–"}</span>
+                <span class="info-value">${f.saadavus || "–"}</span>
             </div>
         </div>
 
         <div class="nav-links">
+            <a href="index.html" class="btn-link">← Avalehele</a>
+            <a href="catalogue.html" class="btn-link btn-primary">Kataloogi →</a>
+        </div>
+    `;
+
+    setupSlider();
+}
+
+function setupSlider() {
+    const img = document.getElementById("varImg");
+    const dotsDiv = document.getElementById("dots");
+
+    if (images.length > 1 && dotsDiv) {
+        dotsDiv.innerHTML = images.map((_, i) => `<span class="img-dot" data-i="${i}"></span>`).join("");
+        updateDots();
+
+        document.getElementById("prevBtn").onclick = prevImg;
+        document.getElementById("nextBtn").onclick = nextImg;
+
+        document.querySelectorAll(".img-dot").forEach(dot => {
+            dot.onclick = () => {
+                currentImg = parseInt(dot.dataset.i);
+                img.src = images[currentImg];
+                updateDots();
+                syncFullscreenImage();
+            };
+        });
+    }
+
+    img.onclick = openFullscreen;
+
+    const frame = document.getElementById("imageFrame");
+    frame.addEventListener("touchstart", e => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    frame.addEventListener("touchend", e => {
+        const diffX = e.changedTouches[0].clientX - startX;
+        const diffY = e.changedTouches[0].clientY - startY;
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0) prevImg(); else nextImg();
+        }
+    }, { passive: true });
+}
+
+function nextImg() {
+    if (images.length <= 1) return;
+    currentImg = (currentImg + 1) % images.length;
+    document.getElementById("varImg").src = images[currentImg];
+    updateDots();
+    syncFullscreenImage();
+}
+
+function prevImg() {
+    if (images.length <= 1) return;
+    currentImg = (currentImg - 1 + images.length) % images.length;
+    document.getElementById("varImg").src = images[currentImg];
+    updateDots();
+    syncFullscreenImage();
+}
+
+function updateDots() {
+    const dots = document.querySelectorAll(".img-dot");
+    dots.forEach(d => d.classList.remove("active"));
+    if (dots[currentImg]) dots[currentImg].classList.add("active");
+
+    const counter = document.getElementById("counter");
+    if (counter) counter.innerText = `${currentImg + 1} / ${images.length}`;
+}
+
+function openFullscreen() {
+    if (images.length === 0) return;
+    isFullscreenOpen = true;
+
+    const div = document.createElement("div");
+    div.className = "fullscreen";
+    div.id = "fullscreenView";
+    div.innerHTML = `
+        <button class="close-full" id="closeFsBtn" aria-label="Sulge">✕</button>
+        ${images.length > 1 ? '<button class="img-arrow img-left" id="fsPrevBtn" aria-label="Eelmine">‹</button>' : ''}
+        ${images.length > 1 ? '<button class="img-arrow img-right" id="fsNextBtn" aria-label="Järgmine">›</button>' : ''}
+        <img id="fsImg" src="${images[currentImg]}" alt="">
+    `;
+    document.body.appendChild(div);
+
+    document.getElementById("closeFsBtn").onclick = closeFullscreen;
+    div.onclick = (e) => { if (e.target === div) closeFullscreen(); };
+
+    if (images.length > 1) {
+        document.getElementById("fsPrevBtn").onclick = (e) => { e.stopPropagation(); prevImg(); };
+        document.getElementById("fsNextBtn").onclick = (e) => { e.stopPropagation(); nextImg(); };
+    }
+
+    let fsStartX = 0;
+    div.addEventListener("touchstart", e => fsStartX = e.touches[0].clientX, { passive: true });
+    div.addEventListener("touchend", e => {
+        const diffX = e.changedTouches[0].clientX - fsStartX;
+        if (Math.abs(diffX) > 50) {
+            if (diffX > 0) prevImg(); else nextImg();
+        }
+    }, { passive: true });
+}
+
+function closeFullscreen() {
+    isFullscreenOpen = false;
+    const fs = document.getElementById("fullscreenView");
+    if (fs) fs.remove();
+}
+
+function syncFullscreenImage() {
+    if (isFullscreenOpen) {
+        const fsImg = document.getElementById("fsImg");
+        if (fsImg) fsImg.src = images[currentImg];
+    }
+}
+
+document.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") prevImg();
+    if (e.key === "ArrowRight") nextImg();
+    if (e.key === "Escape" && isFullscreenOpen) closeFullscreen();
+});
+
+loadVariety();
+</script>
+
+</body>
+</html>
