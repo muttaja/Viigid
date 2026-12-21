@@ -604,11 +604,10 @@ function renderGrid() {
         let badgesHtml = "";
         if (s.olemas) badgesHtml += `<span class="badge">Olemas</span>`;
         if (s.telli) badgesHtml += `<span class="badge badge-order">Tellimisel</span>`;
-        if ((f.kulmakindlus || "").toLowerCase().includes("kõige külmakindlam")) {
-            badgesHtml += `<span class="badge badge-cold">Külmakindel</span>`;
-        }
 
-        const metaParts = [f.riik, f.varasus].filter(Boolean).join(" · ");
+        const kulmLabel = f.kulmakindlus === "jah" ? "külmakindel" : (f.kulmakindlus || "");
+        const maitseLabel = f.maitsev === "jah" ? "maitsev" : (f.maitsev === "erakordselt" ? "erakordselt maitsev" : (f.maitsev || ""));
+        const metaParts = [f.varasus, kulmLabel, f.suurus, maitseLabel].filter(Boolean).join(" · ");
 
         return `
         <a href="variety.html?id=${encodeURIComponent(f.id)}" class="card">
@@ -621,7 +620,7 @@ function renderGrid() {
                 <div class="card-meta">${metaParts}</div>
                 <p class="card-desc">${f.kirjeldus || ""}</p>
                 <div class="card-footer">
-                    <span>${f.suurus ? "Suurus: " + f.suurus : ""}</span>
+                    <span>${f.riik || ""}</span>
                     <span class="card-cta">Vaata lähemalt →</span>
                 </div>
             </div>
