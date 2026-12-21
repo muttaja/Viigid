@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<title>Viigipuud Eestis – ficus.ee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="images/ui/fig-icon.png">
+<link rel="shortcut icon" href="images/ui/fig-icon.png">
+<link rel="apple-touch-icon" href="images/ui/fig-icon.png">
+
+<style>
+:root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-alt: #F1EFE9;
+    --border: #E5E2D9;
+    --text: #1F2421;
+    --text-muted: #626964;
+    --accent: #2D4F3E;
+    --accent-hover: #213B2E;
+    --badge-bg: #E7F0EA;
+    --badge-text: #204231;
+    --badge-cold-bg: #F3EAF0;
+    --badge-cold-text: #5E2B4B;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #141715;
+        --surface: #1C201D;
+        --surface-alt: #252A26;
+        --border: #2E3430;
+        --text: #ECECE8;
+        --text-muted: #9BA39D;
+        --accent: #5C8D73;
+        --accent-hover: #70A388;
+        --badge-bg: #23382D;
+        --badge-text: #9AD0B3;
+        --badge-cold-bg: #3A2432;
+        --badge-cold-text: #E2A9CD;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* PÄIS */
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-main {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 24px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--text);
+}
+
+/* PÕHISISU */
+.container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    flex-grow: 1;
+}
+
+.breadcrumb {
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* KAART */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+}
+
+.variety-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.variety-title-wrap h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.alt-names {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+}
+
+.badge-cold {
+    background: var(--badge-cold-bg);
+    color: var(--badge-cold-text);
+}
+
+.variety-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0 0 24px;
+    line-height: 1.6;
+}
+
+/* GALERII / SLIDER */
+.image-slider {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.image-frame {
+    width: 100%;
+    height: 460px;
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    touch-action: pan-y;
+}
+
+.image-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+    display: block;
+}
+
+/* NOOLED */
+.img-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 23, 21, 0.55);
+    color: #FFFFFF;
+    border: none;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.img-arrow:hover {
+    background: rgba(20, 23, 21, 0.85);
+}
+
+.img-left { left: 12px; }
+.img-right { right: 12px; }
+
+/* TÄPID JA LOENDUR */
+.img-dots {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.img-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    background: var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.img-dot.active {
+    background: var(--accent);
+    transform: scale(1.25);
+}
+
+.img-counter {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* INFO RUUDUSTIK */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface-alt);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.info-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.info-value {
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+}
+
+/* TOOLTIP */
+.q {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    position: relative;
+    cursor: help;
+    text-decoration: none;
+}
+
+.q:hover::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: #1F2421;
+    color: #FFFFFF;
+    padding: 10px 12px;
+    border-radius: 8px;
+    width: 220px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    z-index: 100;
+    text-align: left;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+/* NAV LINGID */
+.nav-links {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-link {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-link:hover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* FULLSCREEN */
+.fullscreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    touch-action: none;
+}
+
+.fullscreen img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+}
+
+.close-full {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #FFFFFF;
+    font-size: 34px;
+    cursor: pointer;
+    z-index: 10000;
+    line-height: 1;
+    background: none;
+    border: none;
+}
+
+/* JALUS */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.error-msg {
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* MOBIIL */
+@media (max-width: 700px) {
+    .container {
+        padding: 20px 14px 40px;
+    }
+    .card {
+        padding: 20px 16px;
+    }
+    .image-frame {
+        height: 290px;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .main-nav {
+        gap: 14px;
+    }
+    .main-nav a {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-main">FICUS.EE</span>
+            <span class="logo-sub">Viigipuud Eestis</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Avaleht</a>
+            <a href="catalogue.html" class="active">Kataloog</a>
+            <a href="figging.html">Juhend</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb" id="breadcrumb">
+        <a href="index.html">Avaleht</a> / <a href="catalogue.html">Kataloog</a>
+    </div>
+
+    <div class="card" id="varietyCard">
+        <div style="text-align:center; padding:48px 0; color:var(--text-muted);">Laen sordi andmeid...</div>
+    </div>
+</main>
+
+<footer class="site-footer" id="kontakt">
+    <p>Huvi korral kirjuta <a href="mailto:mats.ploompuu@gmail.com">mats.ploompuu@gmail.com</a> või Messengeris.</p>
+    <p>Taimetervise registri number koos taimepassi tegevusloaga nr 5455.</p>
+    <p><strong>Pulk ja Porgand OÜ</strong> · EE927700771005994466</p>
+</footer>
+
+<script>
+const LARGE_DIR = "images/large";
+const GENERIC_IMG = "images/thumbs/generic__plate.webp";
+
+let images = [];
+let currentImg = 0;
+let startX = 0;
+let startY = 0;
+let isFullscreenOpen = false;
+
+function getId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id");
+}
+
+/* Laeb kõik olemasolevad sordi pildid formaadis images/large/{id}__{n}.webp */
+function loadImages(id) {
+    return new Promise(resolve => {
+        const list = [];
+        let i = 1;
+
+        function check() {
+            const img = new Image();
+            const path = `${LARGE_DIR}/${id}__${i}.webp`;  img.onload = () => { list.push(path); i++; check(); };  img.onerror = () => { if (list.length === 0) { resolve([GENERIC_IMG]); } else { resolve(list); } };  img.src = path; }  check(); }); }  async function loadVariety() { const id = getId();  if (!id) { showError("Sordi ID puudub URL-ist."); return; }  try { const res = await fetch("figs.json"); const data = await res.json(); const f = data.find(x => x.id === id);  if (!f) { showError("Sellist sorti ei leitud."); return; }  document.title = `${f.name} – Viigipuud Eestis`;
+        document.getElementById("breadcrumb").innerHTML = `<a href="index.html">Avaleht</a> / <a href="catalogue.html">Kataloog</a> / <span>\${f.name}</span>`;
+
+        images = await loadImages(f.id);
+        buildPage(f);
+    } catch (err) {
+        console.error("Viga andmete laadimisel:", err);
+        showError("Andmete laadimine ebaõnnestus.");
+    }
+}
+
+function showError(msg) {
+    document.getElementById("varietyCard").innerHTML = `
+        <div class="error-msg">
+            <h2>\${msg}</h2>
+            <br>
+            <a href="catalogue.html" class="btn-link">← Tagasi kataloogi</a>
+        </div>
+    `;
+}
+
+function buildPage(f) {
+    currentImg = 0;
+    const card = document.getElementById("varietyCard");
+
+    const isAvail = (f.saadavus || "").trim().toLowerCase() === "jah";
+    const isCold = (f.kulmakindlus || "").toLowerCase().includes("kõige külmakindlam");
+
+    let badgesHtml = "";
+    if (isAvail) badgesHtml += `<span class="badge">Saadaval</span>`;
+    if (isCold) badgesHtml += `<span class="badge badge-cold">Külmakindel</span>`;
+
+    const altNamesHtml = (f.alt_names && f.alt_names.length > 0)
+        ? `<div class="alt-names">Tuntud ka kui: \${f.alt_names.join(", ")}</div>`
+        : "";
+
+    card.innerHTML = `
+        <div class="variety-header">
+            <div class="variety-title-wrap">
+                <h1>${f.name}</h1>${altNamesHtml}
+            </div>
+            <div class="badges">\${badgesHtml}</div>
+        </div>
+
+        \${f.kirjeldus ? `<p class="variety-desc">${f.kirjeldus}</p>` : ""}
+
+        <div class="image-slider">
+            \${images.length > 1 ? '<button class="img-arrow img-left" id="prevBtn" aria-label="Eelmine">‹</button>' : ''}
+            \${images.length > 1 ? '<button class="img-arrow img-right" id="nextBtn" aria-label="Järgmine">›</button>' : ''}
+
+            <div class="image-frame" id="imageFrame">
+                <img id="varImg" src="${images[0]}" alt="${f.name}" fetchpriority="high">
+            </div>
+
+            \${images.length > 1 ? '<div class="img-dots" id="dots"></div><div class="img-counter" id="counter"></div>' : ''}
+        </div>
+
+        <div class="info-grid">
+            <div class="info-row">
+                <span class="info-label">Varasus <a href="legend.html#varasus" class="q" data-text="Viljade valmimine päevades alates viljade moodustumisest. Kõige varasemad sordid ~60 päeva, hilised üle 90 päeva.">?</a></span>
+                <span class="info-value">\${f.varasus || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Külmakindlus <a href="legend.html#kulmakindlus" class="q" data-text="Külmakindlus võrreldes teiste sortidega, ei tähenda talvekindlust ilma katmata.">?</a></span>
+                <span class="info-value">\${f.kulmakindlus || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Suurus <a href="legend.html#suurus" class="q" data-text="Viljade kaal: väike <20g, keskmine 30–50g, suur 50–80g, mega >80g.">?</a></span>
+                <span class="info-value">\${f.suurus || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Breba <a href="legend.html#breba" class="q" data-text="Kas sort annab saaki eelmise aasta võrsetelt.">?</a></span>
+                <span class="info-value">\${f.breba || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Värvus <a href="legend.html#varvus" class="q" data-text="Vilja koore värvus küpsena. Eesti tingimustes sageli vähem kirkad.">?</a></span>
+                <span class="info-value">\${f.varvus || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Riik <a href="legend.html#riik" class="q" data-text="Sordi päritoluriik või piirkond.">?</a></span>
+                <span class="info-value">\${f.riik || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Maitsev <a href="legend.html#maitsev" class="q" data-text="Subjektiivne hinnang vilja maitsele Eesti tingimustes.">?</a></span>
+                <span class="info-value">\${f.maitsev || "–"}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Saadavus <a href="legend.html#saadavus" class="q" data-text="Kas istikuid on hetkel või lähiajal saadaval.">?</a></span>
+                <span class="info-value">\${f.saadavus || "–"}</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
