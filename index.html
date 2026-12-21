@@ -207,7 +207,20 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+}
+
+.filter-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .filter-select {
@@ -328,11 +341,6 @@ body {
 .badge-order {
     background: var(--badge-order-bg);
     color: var(--badge-order-text);
-}
-
-.badge-cold {
-    background: var(--badge-cold-bg);
-    color: var(--badge-cold-text);
 }
 
 .card-meta {
@@ -476,30 +484,41 @@ body {
     <section class="hero">
         <div class="hero-eyebrow">Suurim viigipuude kollektsioon Eestis</div>
         <h1>Ficus.ee</h1>
-        <p>Külma- ja kliimakindlad viigipuusordid meie kasvuhoonetesse ja konteineritesse.</p>
+        <p>Külma- ja kliimakindlad viigipuusordid meie kasvuhoonetesse, konteineritesse ja ehk ka aeda.</p>
         <a href="figging.html" class="guide-link">Mis, miks? Kus, kuidas? Loe juhtnööre →</a>
     </section>
 
     <div class="filter-bar">
         <div class="filter-controls">
             <input type="search" id="searchInput" class="search-input" placeholder="Otsi sorti...">
-            <select id="filterAvailability" class="filter-select" aria-label="Saadavus">
-                <option value="any" selected>Ainult saadaval</option>
-                <option value="all">Kõik sordid</option>
-                <option value="olemas">Ainult olemas</option>
-                <option value="telli">Ainult tellimisel</option>
-            </select>
-            <select id="filterEarliness" class="filter-select" aria-label="Varasus">
-                <option value="">Kõik varasused</option>
-                <option value="kõige varasem">Kõige varasem</option>
-                <option value="väga varane">Väga varane</option>
-                <option value="varane">Varane</option>
-                <option value="keskmine">Keskmine</option>
-                <option value="hiline">Hiline</option>
-            </select>
-            <select id="filterCountry" class="filter-select" aria-label="Riik">
-                <option value="">Kõik riigid</option>
-            </select>
+
+            <label class="filter-group" for="filterAvailability">
+                <span class="filter-label">Saadavus:</span>
+                <select id="filterAvailability" class="filter-select">
+                    <option value="any" selected>saadaval</option>
+                    <option value="all">kõik</option>
+                    <option value="olemas">olemas</option>
+                    <option value="telli">tellimisel</option>
+                </select>
+            </label>
+
+            <label class="filter-group" for="filterEarliness">
+                <span class="filter-label">Varasus:</span>
+                <select id="filterEarliness" class="filter-select">
+                    <option value="" selected>kõik</option>
+                    <option value="kõige varasem">kõige varasem</option>
+                    <option value="väga varane">väga varane</option>
+                    <option value="varane">varane</option>
+                    <option value="hiline">hiline</option>
+                </select>
+            </label>
+
+            <label class="filter-group" for="filterCountry">
+                <span class="filter-label">Päritolu:</span>
+                <select id="filterCountry" class="filter-select">
+                    <option value="" selected>kõik</option>
+                </select>
+            </label>
         </div>
         <div class="result-count" id="resultCount">Laen sorte...</div>
     </div>
