@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<title>Kontakt – Viigipuud Eestis (ficus.ee)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="images/ui/fig-icon.png">
+<link rel="shortcut icon" href="images/ui/fig-icon.png">
+<link rel="apple-touch-icon" href="images/ui/fig-icon.png">
+
+<style>
+:root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-alt: #F1EFE9;
+    --border: #E5E2D9;
+    --text: #1F2421;
+    --text-muted: #525954;
+    --accent: #2D4F3E;
+    --accent-hover: #213B2E;
+    --badge-bg: #E7F0EA;
+    --badge-text: #204231;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #141715;
+        --surface: #1C201D;
+        --surface-alt: #252A26;
+        --border: #2E3430;
+        --text: #ECECE8;
+        --text-muted: #A6AEA8;
+        --accent: #5C8D73;
+        --accent-hover: #70A388;
+        --badge-bg: #23382D;
+        --badge-text: #9AD0B3;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* PÄIS */
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-main {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 24px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--text);
+}
+
+/* PÕHISISU */
+.container {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+    flex-grow: 1;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.page-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.page-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 400;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.contact-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.contact-card p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.contact-card p:last-child {
+    margin-bottom: 0;
+}
+
+.contact-card strong {
+    color: var(--text);
+}
+
+.contact-card a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+.bank-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.cta-wrap {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--accent);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+/* JALUS */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 32px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.site-footer p {
+    margin: 5px 0;
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 28px 14px 48px;
+    }
+    .contact-card {
+        padding: 22px 18px;
+    }
+    .main-nav {
+        gap: 14px;
+    }
+    .main-nav a {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-main">FICUS.EE</span>
+            <span class="logo-sub">Viigipuud Eestis</span>
+        </a>
+        <nav class="main-nav">
+            <a href="index.html">Avaleht</a>
+            <a href="catalogue.html">Kataloog</a>
+            <a href="figging.html">Juhend</a>
+            <a href="kontakt.html" class="active">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-header">
+        <div class="page-eyebrow">Võta ühendust</div>
+        <h1>Kontakt</h1>
+    </div>
+
+    <section class="contact-card">
+        <h2>Tellimine ja küsimused</h2>
+        <p>Huvi korral kirjuta mulle <a href="mailto:mats.ploompuu@gmail.com">mats.ploompuu@gmail.com</a> või Messengeris: <strong>Mats Ploompuu</strong>. Kinnitan saadavuse, nõustan sortide osas ning lepime üleandmise kokku.</p>
+    </section>
+
+    <section class="contact-card">
+        <h2>Üleandmine ja saatmine</h2>
+        <p>Kasvuhoone asub <strong>Kanepi vallas</strong>, käest kätte saan puid üle anda <strong>Tartus</strong>.</p>
+        <p>Väiksemaid puid saan saata pakiautomaati, suuremaid kulleriga. Hinnad koos pakkimisega vastavalt <strong>10 €</strong> ja <strong>20 €</strong>.</p>
+    </section>
+
+    <section class="contact-card">
+        <h2>Ettevõte ja tasumine</h2>
+        <p>Viigipuid müüb ettevõte <strong>Pulk ja Porgand OÜ</strong> (registrikood 16169149). Ettevõte ei ole käibemaksukohustuslane, seega hinnas ei sisaldu ega lisandu käibemaksu.</p>
+        <p>Ettevõttele on väljastatud taimetervise registri number koos taimepassi tegevusloaga nr <strong>5455</strong>. Puudega tuleb kaasa EU taimepass.</p>
+        <p>Viigipuude eest saab tasuda ettevõtte arvele:</p>
+        <div class="bank-box">
+            Pulk ja Porgand OÜ<br>
+            EE927700771005994466
+        </div>
+    </section>
+
+    <section class="contact-card">
+        <h2>Kogukond ja lisainfo</h2>
+        <p>Lisainformatsiooni ja inspiratsiooni saab Facebooki grupist <a href="https://www.facebook.com/groups/1096702358191767/" target="_blank" rel="noopener noreferrer">„Viigipuud“</a>.</p>
+    </section>
+
+    <div class="cta-wrap">
+        <a href="catalogue.html" class="button">Vaata sorte kataloogis →</a>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>Huvi korral kirjuta <a href="mailto:mats.ploompuu@gmail.com">mats.ploompuu@gmail.com</a> või Messengeris.</p>
+    <p>Taimetervise registri number koos taimepassi tegevusloaga nr 5455.</p>
+    <p><strong>Pulk ja Porgand OÜ</strong> · EE927700771005994466</p>
+</footer>
+
+</body>
+</html>
