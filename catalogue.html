@@ -21,6 +21,8 @@
     --accent-hover: #213B2E;
     --badge-bg: #E7F0EA;
     --badge-text: #204231;
+    --badge-order-bg: #F4EFE6;
+    --badge-order-text: #5C4620;
     --badge-cold-bg: #F3EAF0;
     --badge-cold-text: #5E2B4B;
     --notice-bg: #F4EFE6;
@@ -41,6 +43,8 @@
         --accent-hover: #70A388;
         --badge-bg: #23382D;
         --badge-text: #9AD0B3;
+        --badge-order-bg: #362E20;
+        --badge-order-text: #E6CF9E;
         --badge-cold-bg: #3A2432;
         --badge-cold-text: #E2A9CD;
         --notice-bg: #27221B;
@@ -311,6 +315,12 @@ td a.variety-link:hover {
     opacity: 0.85;
 }
 
+.badges-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
 .badge {
     display: inline-block;
     font-size: 11px;
@@ -319,6 +329,12 @@ td a.variety-link:hover {
     border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-text);
+    white-space: nowrap;
+}
+
+.badge-order {
+    background: var(--badge-order-bg);
+    color: var(--badge-order-text);
 }
 
 .badge-no {
@@ -440,8 +456,8 @@ td a.variety-link:hover {
 
     <div class="toolbar">
         <div class="filter-buttons">
-            <button id="kandnudBtn" class="toggle-btn active">Näita ka sorte, mis pole veel kandnud</button>
-            <button id="saadavusBtn" class="toggle-btn active">Näita ka sorte, mis pole hetkel saadaval</button>
+            <button id="kandnudBtn" class="toggle-btn">Näita ka sorte, mis pole veel kandnud</button>
+            <button id="saadavusBtn" class="toggle-btn">Näita ka sorte, mis pole hetkel saadaval</button>
         </div>
         <div class="result-count" id="resultCount">Laen...</div>
     </div>
@@ -455,7 +471,7 @@ td a.variety-link:hover {
                     <th onclick="sortTable(2)">Maitsev <a href="legend.html#maitsev" class="q" data-tip="Subjektiivne hinnang vilja maitsele Eesti tingimustes." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
                     <th onclick="sortTable(3)">Suurus <a href="legend.html#suurus" class="q" data-tip="Viljade kaal: väike <20g, keskmine 30–50g, suur 50–80g, mega >80g." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
                     <th onclick="sortTable(4)">Külmakindlus <a href="legend.html#kulmakindlus" class="q" data-tip="Külmakindlus võrreldes teiste sortidega, ei tähenda talvekindlust ilma katmata." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
-                    <th onclick="sort-icon-skip" onclick="sortTable(5)">Värvus <a href="legend.html#varvus" class="q" data-tip="Vilja koore värvus küpsena." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
+                    <th onclick="sortTable(5)">Värvus <a href="legend.html#varvus" class="q" data-tip="Vilja koore värvus küpsena." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
                     <th onclick="sortTable(6)">Breba <a href="legend.html#breba" class="q" data-tip="Kas sort annab saaki eelmise aasta võrsetelt." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
                     <th onclick="sortTable(7)">Riik <a href="legend.html#riik" class="q" data-tip="Sordi päritoluriik." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
                     <th onclick="sortTable(8)">Saadavus <a href="legend.html#saadavus" class="q" data-tip="Kas istikuid on hetkel või lähiajal saadaval." onclick="event.stopPropagation()">?</a><span class="sort-icon"></span></th>
@@ -482,6 +498,23 @@ let slideVarieties = [];
 
 let sortCol = -1;
 let sortAsc = true;
+
+function getSaadavus(val) {
+    const str = Array.isArray(val) ? val.join(" ").toLowerCase() : (val || "").toLowerCase();
+    return {
+        olemas: str.includes("olemas"),
+        telli: str.includes("telli"),
+        any: str.includes("olemas") || str.includes("telli") || str.includes("jah")
+    };
+}
+
+function saadavusRank(val) {
+    const s = getSaadavus(val);
+    if (s.olemas && s.telli) return 1;
+    if (s.olemas) return 2;
+    if (s.telli) return 3;
+    return 4;
+}
 
 async function loadSlideList() {
     try {
@@ -519,10 +552,10 @@ function renderTable(data) {
 
     for (const fig of sorted) {
         const isKandnud = (fig.kandnud || "").trim().toLowerCase() === "jah";
-        const isAvail = (fig.saadavus || "").trim().toLowerCase() === "jah";
+        const s = getSaadavus(fig.saadavus);
 
         if (filterKandnud && !isKandnud) continue;
-        if (filterSaadavus && !isAvail) continue;
+        if (filterSaadavus && !s.any) continue;
 
         shownCount++;
 
@@ -530,9 +563,10 @@ function renderTable(data) {
             ? '<img src="images/ui/fig-icon.png" class="fig-icon" alt="Piltidega sort">'
             : "";
 
-        const saadavusBadge = isAvail
-            ? '<span class="badge">jah</span>'
-            : '<span class="badge badge-no">ei</span>';
+        let saadavusHtml = "";
+        if (s.olemas) saadavusHtml += '<span class="badge">Olemas</span>';
+        if (s.telli) saadavusHtml += '<span class="badge badge-order">Tellimisel</span>';
+        if (!s.any) saadavusHtml = '<span class="badge badge-no">ei</span>';
 
         const row = document.createElement("tr");
         row.innerHTML = `
@@ -544,7 +578,7 @@ function renderTable(data) {
             <td>${fig.varvus || ""}</td>
             <td>${fig.breba || ""}</td>
             <td>${fig.riik || ""}</td>
-            <td>${saadavusBadge}</td>
+            <td><div class="badges-wrap">${saadavusHtml}</div></td>
         `;
         body.appendChild(row);
     }
@@ -559,7 +593,7 @@ function renderTable(data) {
 
 async function init() {
     await loadSlideList();
-    const res = await fetch("figs.json");
+    const res = await fetch("figs.json?t=" + Date.now());
     figsData = await res.json();
     updateBtnTexts();
     renderTable(figsData);
@@ -604,52 +638,4 @@ document.addEventListener("mouseout", e => {
 const orderVarasus = { "kõige varasem": 1, "väga varane": 2, "varane": 3, "keskmine": 4, "": 5, "hiline": 6 };
 const orderMaitsev = { "erakordselt": 1, "jah": 2, "": 3 };
 const orderSuurus = { "mega": 1, "suur": 2, "keskmine": 3, "väiksepoolne": 4, "väike": 5, "": 6 };
-const orderKulm = { "kõige külmakindlam": 1, "jah": 2, "": 3, "ei": 4 };
-const orderBreba = { "jah": 1, "mõningane": 2, "": 3, "ei": 4 };
-const orderSaadavus = { "jah": 1, "ei": 2 };
-
-function sortTable(n) {
-    if (sortCol === n) {
-        sortAsc = !sortAsc;
-    } else {
-        sortCol = n;
-        sortAsc = true;
-    }
-
-    updateSortIcons();
-
-    const tbody = document.getElementById("figBody");
-    const rows = Array.from(tbody.rows);
-
-    rows.sort((a, b) => {
-        const x = a.cells[n].innerText.toLowerCase().trim();
-        const y = b.cells[n].innerText.toLowerCase().trim();
-
-        let cmp = 0;
-        if (n === 0) cmp = x.localeCompare(y, "et");
-        else if (n === 1) cmp = (orderVarasus[x] || 99) - (orderVarasus[y] || 99);
-        else if (n === 2) cmp = (orderMaitsev[x] || 99) - (orderMaitsev[y] || 99);
-        else if (n === 3) cmp = (orderSuurus[x] || 99) - (orderSuurus[y] || 99);
-        else if (n === 4) cmp = (orderKulm[x] || 99) - (orderKulm[y] || 99);
-        else if (n === 6) cmp = (orderBreba[x] || 99) - (orderBreba[y] || 99);
-        else if (n === 8) cmp = (orderSaadavus[x] || 99) - (orderSaadavus[y] || 99);
-        else cmp = x.localeCompare(y, "et");
-
-        return sortAsc ? cmp : -cmp;
-    });
-
-    rows.forEach(row => tbody.appendChild(row));
-}
-
-function updateSortIcons() {
-    document.querySelectorAll("th").forEach((th, i) => {
-        const icon = th.querySelector(".sort-icon");
-        if (icon) {
-            icon.innerText = i === sortCol ? (sortAsc ? " ▲" : " ▼") : "";
-        }
-    });
-}
-</script>
-
-</body>
-</html>
+const
