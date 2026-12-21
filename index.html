@@ -606,7 +606,7 @@ function renderGrid() {
         if (s.telli) badgesHtml += `<span class="badge badge-order">Tellimisel</span>`;
 
         const kulmLabel = f.kulmakindlus === "jah" ? "külmakindel" : (f.kulmakindlus === "ei" ? "" : (f.kulmakindlus || ""));
-        const suurusLabel = f.suurus === "keskmine" ? "keskmise suurusega" : (f.suurus || "");
+        const suurusLabel = f.suurus === "keskmine" ? "keskmise suurusega" : (f.suurus === "mega" ? "mega suur" : (f.suurus || ""));
         const maitseLabel = f.maitsev === "jah" ? "maitsev" : (f.maitsev === "erakordselt" ? "erakordselt maitsev" : (f.maitsev || ""));
         const metaParts = [f.varasus, kulmLabel, suurusLabel, maitseLabel].filter(Boolean).join(" · ");
 
