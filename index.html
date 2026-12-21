@@ -33,6 +33,8 @@
     --accent-hover: #213B2E;
     --badge-bg: #E7F0EA;
     --badge-text: #204231;
+    --badge-order-bg: #F4EFE6;
+    --badge-order-text: #5C4620;
     --badge-cold-bg: #F3EAF0;
     --badge-cold-text: #5E2B4B;
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
@@ -51,6 +53,8 @@
         --accent-hover: #70A388;
         --badge-bg: #23382D;
         --badge-text: #9AD0B3;
+        --badge-order-bg: #362E20;
+        --badge-order-text: #E6CF9E;
         --badge-cold-bg: #3A2432;
         --badge-cold-text: #E2A9CD;
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
@@ -206,23 +210,6 @@ body {
     gap: 10px;
 }
 
-.toggle-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    margin-right: 6px;
-}
-
-.toggle-label input {
-    accent-color: var(--accent);
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-}
-
 .filter-select {
     appearance: none;
     background: var(--surface);
@@ -248,7 +235,7 @@ body {
     border-radius: 999px;
     padding: 7px 14px;
     font-size: 13px;
-    width: 170px;
+    width: 180px;
     transition: border-color 0.15s;
 }
 
@@ -292,6 +279,7 @@ body {
     aspect-ratio: 4 / 3;
     background: var(--surface-alt);
     overflow: hidden;
+    position: relative;
 }
 
 .card-image-wrap img {
@@ -308,30 +296,34 @@ body {
     flex-grow: 1;
 }
 
-.card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
-}
-
 .card-title {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 18px;
     font-weight: 400;
-    margin: 0;
+    margin: 0 0 6px;
     line-height: 1.25;
+}
+
+.card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
 }
 
 .badge {
     font-size: 11px;
     font-weight: 600;
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 999px;
     white-space: nowrap;
     background: var(--badge-bg);
     color: var(--badge-text);
+}
+
+.badge-order {
+    background: var(--badge-order-bg);
+    color: var(--badge-order-text);
 }
 
 .badge-cold {
@@ -342,7 +334,7 @@ body {
 .card-meta {
     font-size: 12px;
     color: var(--text-muted);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .card-desc {
@@ -487,10 +479,12 @@ body {
     <div class="filter-bar">
         <div class="filter-controls">
             <input type="search" id="searchInput" class="search-input" placeholder="Otsi sorti...">
-            <label class="toggle-label">
-                <input type="checkbox" id="filterAvailable" checked>
-                Ainult saadaval
-            </label>
+            <select id="filterAvailability" class="filter-select" aria-label="Saadavus">
+                <option value="any" selected>Ainult saadaval</option>
+                <option value="all">Kõik sordid</option>
+                <option value="olemas">Ainult olemas</option>
+                <option value="telli">Ainult tellimisel</option>
+            </select>
             <select id="filterEarliness" class="filter-select" aria-label="Varasus">
                 <option value="">Kõik varasused</option>
                 <option value="kõige varasem">Kõige varasem</option>
@@ -533,11 +527,19 @@ const GENERIC_IMG = "images/thumbs/generic__plate.webp";
 
 let allFigs = [];
 
+function getSaadavus(val) {
+    const str = Array.isArray(val) ? val.join(" ").toLowerCase() : (val || "").toLowerCase();
+    return {
+        olemas: str.includes("olemas"),
+        telli: str.includes("telli"),
+        any: str.includes("olemas") || str.includes("telli") || str.includes("jah")
+    };
+}
+
 async function loadFigs() {
     try {
-        const res = await fetch("figs.json");
+        const res = await fetch("figs.json?t=" + Date.now());
         const data = await res.json();
-        // Sorteerime tähestiku järjekorras
         allFigs = data.sort((a, b) => a.name.localeCompare(b.name, "et"));
         populateCountryFilter(allFigs);
         renderGrid();
@@ -561,12 +563,16 @@ function populateCountryFilter(items) {
 
 function renderGrid() {
     const query = document.getElementById("searchInput").value.trim().toLowerCase();
-    const onlyAvail = document.getElementById("filterAvailable").checked;
+    const availFilter = document.getElementById("filterAvailability").value;
     const earliness = document.getElementById("filterEarliness").value.toLowerCase();
     const country = document.getElementById("filterCountry").value;
 
     const filtered = allFigs.filter(f => {
-        if (onlyAvail && f.saadavus !== "jah") return false;
+        const s = getSaadavus(f.saadavus);
+        if (availFilter === "any" && !s.any) return false;
+        if (availFilter === "olemas" && !s.olemas) return false;
+        if (availFilter === "telli" && !s.telli) return false;
+
         if (earliness && (f.varasus || "").toLowerCase() !== earliness) return false;
         if (country && f.riik !== country) return false;
         if (query) {
@@ -590,11 +596,12 @@ function renderGrid() {
         const thumbUrl = `${THUMB_DIR}/${f.id}__1.webp`;
         const loadingAttr = index < 4 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
 
-        let badgeHtml = "";
-        if (f.kulmakindlus && f.kulmakindlus.includes("kõige külmakindlam")) {
-            badgeHtml = `<span class="badge badge-cold">Külmakindel</span>`;
-        } else if (f.saadavus === "jah") {
-            badgeHtml = `<span class="badge">Saadaval</span>`;
+        const s = getSaadavus(f.saadavus);
+        let badgesHtml = "";
+        if (s.olemas) badgesHtml += `<span class="badge">Olemas</span>`;
+        if (s.telli) badgesHtml += `<span class="badge badge-order">Tellimisel</span>`;
+        if ((f.kulmakindlus || "").toLowerCase().includes("kõige külmakindlam")) {
+            badgesHtml += `<span class="badge badge-cold">Külmakindel</span>`;
         }
 
         const metaParts = [f.riik, f.varasus].filter(Boolean).join(" · ");
@@ -605,10 +612,8 @@ function renderGrid() {
                 <img src="${thumbUrl}" alt="${f.name}" ${loadingAttr} onerror="this.onerror=null; this.src='${GENERIC_IMG}';">
             </div>
             <div class="card-body">
-                <div class="card-header">
-                    <h2 class="card-title">${f.name}</h2>
-                    ${badgeHtml}
-                </div>
+                <h2 class="card-title">${f.name}</h2>
+                ${badgesHtml ? `<div class="card-badges">${badgesHtml}</div>` : ""}
                 <div class="card-meta">${metaParts}</div>
                 <p class="card-desc">${f.kirjeldus || ""}</p>
                 <div class="card-footer">
@@ -621,7 +626,7 @@ function renderGrid() {
 }
 
 document.getElementById("searchInput").addEventListener("input", renderGrid);
-document.getElementById("filterAvailable").addEventListener("change", renderGrid);
+document.getElementById("filterAvailability").addEventListener("change", renderGrid);
 document.getElementById("filterEarliness").addEventListener("change", renderGrid);
 document.getElementById("filterCountry").addEventListener("change", renderGrid);
 
