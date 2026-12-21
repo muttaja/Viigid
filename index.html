@@ -269,6 +269,10 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.card-generic {
+    order: 1;
+}
+
 .card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-hover);
@@ -609,7 +613,7 @@ function renderGrid() {
         return `
         <a href="variety.html?id=${encodeURIComponent(f.id)}" class="card">
             <div class="card-image-wrap">
-                <img src="${thumbUrl}" alt="${f.name}" ${loadingAttr} onerror="this.onerror=null; this.src='${GENERIC_IMG}';">
+                <img src="${thumbUrl}" alt="${f.name}" ${loadingAttr} onerror="this.onerror=null; this.src='${GENERIC_IMG}'; this.closest('.card').classList.add('card-generic');">
             </div>
             <div class="card-body">
                 <h2 class="card-title">${f.name}</h2>
